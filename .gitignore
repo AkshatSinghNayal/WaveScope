@@ -1,0 +1,14 @@
+build/
+build-*/
+cmake-build-*/
+.cache/
+*.o
+*.a
+*.so
+*.dylib
+*.vcd.tmp
+bench_data/
+*.swp
+.vscode/
+.idea/
+Testing/
