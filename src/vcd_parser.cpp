@@ -147,6 +147,8 @@ Result<VcdHeader> VcdParser::parse_header(std::string_view data) {
   bool found_enddefs = false;
 
   while (cur < end) {
+    skip_ws(cur, end, line);
+    if (cur >= end) break;
     int tok_line = line;
     std::string_view tok = next_token(cur, end, line);
     if (tok.empty()) break;
