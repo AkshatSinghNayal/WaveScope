@@ -34,28 +34,23 @@ if(WAVESCOPE_SANITIZE)
   )
 endif()
 
-# Core library sources will be added as modules are implemented
 set(WAVESCOPE_CORE_SOURCES
+  src/types.cpp
   src/mmap_file.cpp
   src/string_pool.cpp
-  src/signal_store.cpp
   src/vcd_parser.cpp
-  src/query_engine.cpp
-  src/thread_pool.cpp
 )
 
-if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/src/mmap_file.cpp")
-  add_library(wavescope STATIC ${WAVESCOPE_CORE_SOURCES})
-  target_include_directories(wavescope
-    PUBLIC
-      $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
-      $<INSTALL_INTERFACE:include>
-  )
-  target_link_libraries(wavescope
-    PUBLIC Threads::Threads
-    PRIVATE wavescope_warnings
-  )
-endif()
+add_library(wavescope STATIC ${WAVESCOPE_CORE_SOURCES})
+target_include_directories(wavescope
+  PUBLIC
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+    $<INSTALL_INTERFACE:include>
+)
+target_link_libraries(wavescope
+  PUBLIC Threads::Threads
+  PRIVATE wavescope_warnings
+)
 
 if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tools/wavescope_cli.cpp")
   add_executable(wavescope-cli tools/wavescope_cli.cpp)
