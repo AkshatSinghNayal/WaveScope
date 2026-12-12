@@ -39,6 +39,8 @@ set(WAVESCOPE_CORE_SOURCES
   src/mmap_file.cpp
   src/string_pool.cpp
   src/vcd_parser.cpp
+  src/signal_store.cpp
+  src/query_engine.cpp
 )
 
 add_library(wavescope STATIC ${WAVESCOPE_CORE_SOURCES})

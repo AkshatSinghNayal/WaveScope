@@ -90,6 +90,7 @@ struct DecimatedBucket {
   uint64_t t_start = 0;
   uint64_t t_end = 0;
   uint32_t transition_count = 0;
+  bool has_value = false;       // false only if entire bucket is before first transition
   bool is_dense = false;        // true when >1 transition falls inside [t_start, t_end)
   uint8_t state_mask = 0;       // bit0=0, bit1=1, bit2=x, bit3=z seen inside bucket
   SignalValue first_value;      // value active at t_start
