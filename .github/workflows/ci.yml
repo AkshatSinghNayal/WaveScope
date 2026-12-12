@@ -1,0 +1,77 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  core-matrix:
+    name: Core (${{ matrix.compiler }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - compiler: gcc
+            cc: gcc
+            cxx: g++
+          - compiler: clang
+            cc: clang
+            cxx: clang++
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure
+        env:
+          CC: ${{ matrix.cc }}
+          CXX: ${{ matrix.cxx }}
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DWAVESCOPE_BUILD_BENCH=ON
+
+      - name: Build
+        run: cmake --build build -j
+
+      - name: Test
+        run: ctest --test-dir build --output-on-failure
+
+      - name: CLI Smoke Check
+        run: |
+          ./build/wavescope-cli info examples/counter.vcd
+          ./build/wavescope-cli value examples/cpu_bus.vcd tb.cpu.data 30
+          ./build/vcdgen --out /tmp/ci_smoke.vcd --transitions 50000 --seed 1
+          ./build/wavescope-cli bench /tmp/ci_smoke.vcd --threads 4
+
+  sanitizers:
+    name: Sanitizers (ASan + UBSan)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure
+        run: cmake -S . -B build-san -DWAVESCOPE_SANITIZE=ON
+
+      - name: Build
+        run: cmake --build build-san -j
+
+      - name: Test
+        env:
+          ASAN_OPTIONS: detect_leaks=1
+          UBSAN_OPTIONS: print_stacktrace=1:halt_on_error=1
+        run: ctest --test-dir build-san --output-on-failure
+
+  gui:
+    name: Qt 6 GUI Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Qt 6
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y qt6-base-dev
+
+      - name: Configure & Build GUI
+        run: |
+          cmake -S . -B build-gui -DCMAKE_BUILD_TYPE=Release -DWAVESCOPE_BUILD_GUI=ON -DWAVESCOPE_BUILD_TESTS=OFF
+          cmake --build build-gui -j
