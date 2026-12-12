@@ -1,6 +1,6 @@
 # WaveScope
 
-[![CI](https://github.com/akshat/wavescope/actions/workflows/ci.yml/badge.svg)](https://github.com/akshat/wavescope/actions/workflows/ci.yml)
+[![CI](https://github.com/AkshatSinghNayal/WaveScope-/actions/workflows/ci.yml/badge.svg)](https://github.com/AkshatSinghNayal/WaveScope-/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 WaveScope is a high-performance C++17 VCD (Value Change Dump) waveform indexing engine and Qt 6 waveform viewer designed for logic-simulation debugging. It memory-maps large VCD dumps (`mmap`), parses value changes in parallel across timestamp-aligned chunks with zero per-token heap allocations, and stores transitions in compact struct-of-arrays buffers enabling sub-microsecond $O(\log n)$ point/edge queries and smooth level-of-detail rendering over 50M+ transitions.
