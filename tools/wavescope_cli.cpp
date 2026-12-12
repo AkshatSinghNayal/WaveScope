@@ -94,8 +94,6 @@ int main(int argc, char** argv) {
       args.push_back(std::move(a));
     }
   }
-  (void)threads; // wired to parallel parser in next milestone
-
   if (args.size() < 2) {
     print_usage();
     return 1;
@@ -114,7 +112,7 @@ int main(int argc, char** argv) {
     mm_check = wavescope::Result<wavescope::MMapFile>::Ok(wavescope::MMapFile{});
 
     auto t0 = std::chrono::steady_clock::now();
-    auto res = wavescope::SignalStore::from_file(file);
+    auto res = wavescope::SignalStore::from_file(file, threads);
     auto t1 = std::chrono::steady_clock::now();
     if (!res.ok()) {
       std::cerr << "Parse error (line " << res.error().line << "): "
@@ -130,6 +128,7 @@ int main(int argc, char** argv) {
     uint64_t rss_kb = get_peak_rss_kb();
 
     std::printf("File:          %s (%.2f MB)\n", file.c_str(), mb);
+    std::printf("Threads:       %u\n", threads);
     std::printf("Signals:       %zu (%zu unique)\n",
                 store.signal_count(), store.unique_storage_count());
     std::printf("Transitions:   %llu\n",
@@ -142,7 +141,7 @@ int main(int argc, char** argv) {
     return 0;
   }
 
-  auto res = wavescope::SignalStore::from_file(file);
+  auto res = wavescope::SignalStore::from_file(file, threads);
   if (!res.ok()) {
     std::cerr << "Parse error (line " << res.error().line << "): "
               << res.error().message << "\n";

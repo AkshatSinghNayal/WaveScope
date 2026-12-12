@@ -41,6 +41,7 @@ set(WAVESCOPE_CORE_SOURCES
   src/vcd_parser.cpp
   src/signal_store.cpp
   src/query_engine.cpp
+  src/thread_pool.cpp
 )
 
 add_library(wavescope STATIC ${WAVESCOPE_CORE_SOURCES})

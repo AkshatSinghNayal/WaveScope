@@ -63,11 +63,12 @@ class SignalStore {
 public:
   SignalStore() = default;
 
-  static Result<SignalStore> from_file(const std::string& path);
-  static Result<SignalStore> from_memory(std::string_view vcd_data);
+  static Result<SignalStore> from_file(const std::string& path, unsigned int threads = 1);
+  static Result<SignalStore> from_memory(std::string_view vcd_data, unsigned int threads = 1);
 
   // Merge parsed header and ordered body chunks into this store.
-  void build_from_chunks(VcdHeader&& header, std::vector<VcdChunk>&& chunks);
+  void build_from_chunks(VcdHeader&& header, std::vector<VcdChunk>&& chunks,
+                         unsigned int threads = 1);
 
   const std::string& timescale() const noexcept { return timescale_; }
   const std::vector<ScopeNode>& scopes() const noexcept { return scopes_; }
