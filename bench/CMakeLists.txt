@@ -1,0 +1,2 @@
+add_executable(bench_wavescope bench_wavescope.cpp)
+target_link_libraries(bench_wavescope PRIVATE wavescope wavescope_warnings)
